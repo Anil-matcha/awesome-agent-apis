@@ -1,0 +1,44 @@
+provider: proofofcite
+capability: seo.site_audit
+docs_url: https://proofofcite.com/docs
+status: draft
+
+auth:
+  location: header
+  format: "None required (public unauthenticated GET endpoint; send a standard User-Agent header)"
+  bad_key_behavior: >-
+    No API key is required for the free public probe. Missing, malformed, or private/SSRF
+    target URLs return HTTP 400 with a JSON error object {"error": "..."}. Exceeding the
+    per-IP rate limit returns HTTP 429.
+
+pricing:
+  model: free
+  amount: 0.0
+  currency: USD
+  free_tier: >-
+    Free permanently with no signup or API key required (rate-limited per IP for fair use).
+    Paid fixed-scope engineering sprints ($749 one-time) and agency white-label reports ($650)
+    are separate human-delivered engagements.
+  source_url: https://proofofcite.com/#pricing
+  checked: 2026-12-06
+
+endpoints:
+  - id: proofofcite.scan-url
+    method: GET
+    path: /api/scan
+    summary: >-
+      Live browserless AI search visibility probe testing RFC 9309 robots.txt, 6 AI/search
+      crawlers (OAI-SearchBot, GPTBot, Claude-SearchBot, ClaudeBot, PerplexityBot, Googlebot)
+      for blanket vs targeted Cloudflare WAF 403 blocks, raw non-JS HTML word count, JSON-LD
+      schemas, /sitemap.xml, and /llms.txt validity with live DNS link checks.
+    params:
+      - name: url
+        in: query
+        type: string
+        required: true
+        example: "https://proofofcite.com"
+    note: >-
+      Verified live on 2026-12-06 via GET https://proofofcite.com/api/scan?url=https://proofofcite.com
+      (HTTP 200, JSON payload with quickScore, grade, home, robots, html, bots[], llms, sitemap, findings[]).
+
+base_url: https://proofofcite.com
