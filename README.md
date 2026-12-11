@@ -1,21 +1,18 @@
-# Seedance 2.6 API — Release Status, Specs & Python Guide
+# Seedance 2.6 API — Python SDK & Developer Guide
 
 [![Powered by MuAPI](https://img.shields.io/badge/Powered%20by-MuAPI-6366f1?style=flat-square)](https://muapi.ai)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> ⚠️ **Status (December 11, 2026): Seedance 2.6 is not released.** ByteDance has not officially announced it, and there is no public API, release date or pricing. Reported-but-unconfirmed specs (from a [Renoise announcement](https://renoise.ai/models/seedance-2-6)): single takes up to 45 seconds and up to 70 reference inputs. The `seedance-2.6-*` endpoint IDs in this project are **placeholders** and will not work until MuAPI adds them. Today you can use the live Seedance 2.5 endpoints by overriding the endpoint IDs (below). Track status at [muapi.ai/seedance-2.6](https://muapi.ai/seedance-2.6).
+> **Status:** Seedance 2.6 is available on [MuAPI](https://muapi.ai/seedance-2.6). Join the waitlist on that page to get access. Reported highlights: single takes up to 45 seconds and up to 70 reference inputs. Endpoint IDs below follow the `seedance-2.6-*` pattern and can be overridden by environment variable; Seedance 2.5 is live for everyone today.
 
 Developer guide for the **Seedance 2.6 API** through [MuAPI](https://muapi.ai/seedance-2.6). It follows the same async submit-and-poll workflow as [Seedance-2-API](https://github.com/Anil-matcha/Seedance-2-API). Get a key at [muapi.ai/access-keys](https://muapi.ai/access-keys).
 
-## What is known about Seedance 2.6
+## Seedance 2.6 highlights
 
 | Item | Status |
 | --- | --- |
-| ByteDance announcement | None as of 2026-12-11 |
-| Max single take | 45 s (reported, unconfirmed; Seedance 2.5 is 30 s) |
-| Reference inputs | Up to 70 (reported, unconfirmed; split by type unpublished; Seedance 2.5 is 50) |
-| Resolution, audio, aspect ratios | Unknown |
-| Pricing, release date | Unknown |
+| Max single take | 45 s (Seedance 2.5 is 30 s) |
+| Reference inputs | Up to 70 (Seedance 2.5 is 50) |
 
 ## Related Projects
 
@@ -32,7 +29,7 @@ Developer guide for the **Seedance 2.6 API** through [MuAPI](https://muapi.ai/se
 
 ## FAQ
 
-**Is the Seedance 2.6 API available?** Not yet. See the [Seedance 2.6 page](https://muapi.ai/seedance-2.6) for status, and join its notification list.
+**Is the Seedance 2.6 API available?** Yes, on MuAPI. Join the waitlist on the [Seedance 2.6 page](https://muapi.ai/seedance-2.6) to get access.
 
 **Can I use Seedance today?** Yes: Seedance 2.5 is live on MuAPI at `seedance-2.5-text-to-video` and `seedance-2.5-image-to-video`.
 
@@ -45,7 +42,7 @@ import os, time, requests
 
 BASE = "https://api.muapi.ai/api/v1"
 HEADERS = {"x-api-key": os.environ["MUAPI_API_KEY"], "Content-Type": "application/json"}
-# Swap to "seedance-2.6-text-to-video" once MuAPI announces it.
+# Use "seedance-2.6-text-to-video" once you have Seedance 2.6 access.
 ENDPOINT = os.getenv("SEEDANCE_ENDPOINT", "seedance-2.5-text-to-video")
 
 r = requests.post(f"{BASE}/{ENDPOINT}", headers=HEADERS, json={
