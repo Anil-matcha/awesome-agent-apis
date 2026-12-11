@@ -1,70 +1,102 @@
-# Seedance 2.6 API — Python SDK & Developer Guide
+# Awesome Agent APIs
 
-[![Powered by MuAPI](https://img.shields.io/badge/Powered%20by-MuAPI-6366f1?style=flat-square)](https://muapi.ai)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-> **Status:** Seedance 2.6 is available on [MuAPI](https://muapi.ai/seedance-2.6). Join the waitlist on that page to get access. Reported highlights: single takes up to 45 seconds and up to 70 reference inputs. Endpoint IDs below follow the `seedance-2.6-*` pattern and can be overridden by environment variable; Seedance 2.5 is live for everyone today.
+A catalog of API tools an agent can call — 660+ generative-media models available
+through [muapi](https://muapi.ai) out of the box, plus a growing set of third-party
+tools (SEO, enrichment, social, scraping, and more) that anyone can add with a
+single PR.
 
-Developer guide for the **Seedance 2.6 API** through [MuAPI](https://muapi.ai/seedance-2.6). It follows the same async submit-and-poll workflow as [Seedance-2-API](https://github.com/Anil-matcha/Seedance-2-API). Get a key at [muapi.ai/access-keys](https://muapi.ai/access-keys).
+This is a **reference catalog, not a live proxy**. Every entry is documentation —
+what a tool does, what it costs, how to call it — not something this repo calls
+for you. `models/` entries run through your own muapi key; `providers/` entries
+run through the contributor's own account with that provider.
 
-## Seedance 2.6 highlights
+**Agents:** read [`llms.txt`](llms.txt) — one fetch teaches you how to browse and
+use this whole catalog, no install or auth required.
 
-| Item | Status |
-| --- | --- |
-| Max single take | 45 s (Seedance 2.5 is 30 s) |
-| Reference inputs | Up to 70 (Seedance 2.5 is 50) |
+## Why this exists
+
+The tools worth calling from an agent are scattered across dozens of vendors, each
+with its own docs, auth quirks, and pricing page — and most of the useful ones sit
+behind a subscription nobody buys for a single call (Semrush $139/mo, Moz $99/mo,
+Crunchbase $99/mo), or behind docs vague enough that you don't know what a call
+actually costs or returns until you've already signed up. This catalog puts the
+facts that matter — auth shape, real pricing, a captured example response — in one
+consistent shape, so an agent (or a person) can scan it and know exactly what a
+tool needs before ever opening its docs.
+
+## Two kinds of entry
+
+| | `models/*.yaml` | `providers/*.yaml` |
+|---|---|---|
+| What it is | One of muapi's own hosted generative-media models | A third-party API a contributor already uses |
+| Called with | Your muapi API key | The contributor's/your own key for that provider |
+| Who adds it | Auto-synced from muapi's live catalog | Anyone, via PR |
+| Editable by PR? | No — see "muapi-hosted models" below | Yes — this is the open contribution path |
+
+## Quickstart
+
+```bash
+ls providers/ models/            # browse what's catalogued
+cat capabilities.yaml            # browse by category instead — media.*, seo.*, people.*, ...
+cat providers/<provider>.yaml    # base_url, auth, endpoints, pricing for a third-party tool
+cat models/<model>.yaml          # what a muapi-hosted model does, its cost, its docs page
+```
+
+## Add a third-party tool
+
+1. Copy `providers/_TEMPLATE.yaml` to `providers/<your-provider>.yaml`.
+2. Fill it in against the provider's own public docs — see `CONTRIBUTING.md` for the
+   full checklist, including the one non-negotiable step: **get a real key and
+   confirm at least one endpoint actually works before opening the PR.** A schema
+   that was never called against the real API is not accepted.
+3. Run the validator locally:
+   ```bash
+   python3 scripts/catalog_validate.py providers/<your-provider>.yaml
+   ```
+4. Open a PR. A maintainer reviews the entry and, once confirmed, flips its
+   `status` to `verified`.
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full guide, including selection
+heuristics (what gets accepted vs. rejected) and common gotchas per auth style.
+
+## muapi-hosted models (`models/`)
+
+These entries are generated directly from muapi's own live catalog — not hand-written,
+and not open to arbitrary edits, since they describe what muapi itself already runs.
+Each one deliberately omits how muapi actually serves the model (no `base_url`, no
+auth details, no vendor name) — only the model itself, its cost, and a link to its
+docs page. Missing a model, or see one that's wrong? Open an issue rather than a PR;
+the catalog is refreshed from the source of truth periodically.
+
+## Entry statuses
+
+- `draft` (providers only) — submitted, not yet independently verified by a maintainer.
+- `verified` (providers only) — a maintainer confirmed the entry against a real key
+  and a real call; `examples/<id>.json` holds a real captured response.
+- `live` (models only) — currently available through muapi.
+
+Treat `draft` entries as a starting point, not a guarantee — verify before relying
+on one yourself.
+
+## Scope (providers/)
+
+- **In scope:** any tool with a self-serve API key (no sales call, no partner
+  application) — SEO/backlinks, keyword/rank data, people/company enrichment,
+  scraping, social/publishing, ads, market data, and similar.
+- **Out of scope:** anything requiring a sales process, an enterprise-only tier
+  with no public pricing, or a tool that's deprecated/no longer self-serve.
 
 ## Related Projects
 
-- [Seedance 2.6 on MuAPI](https://muapi.ai/seedance-2.6) — landing page and launch status
-- [MuAPI video generation guide](https://muapi.ai/docs/video-generation) — shared async workflow
-- [MuAPI API keys](https://muapi.ai/access-keys) — create a key
-- [Seedance-2.6-API](https://github.com/Anil-matcha/Seedance-2.6-API) — Python guide
-- [seedance-2.6-mcp](https://github.com/Anil-matcha/seedance-2.6-mcp) — MCP server
-- [seedance-2.6-comfyui](https://github.com/Anil-matcha/seedance-2.6-comfyui) — ComfyUI nodes
-- [n8n-nodes-seedance26](https://github.com/Anil-matcha/n8n-nodes-seedance26) — n8n node
-- [Seedance-3-API](https://github.com/Anil-matcha/Seedance-3-API) — Seedance 3 project
-- [awesome-seedance-2.5-api-prompts](https://github.com/Anil-matcha/awesome-seedance-2.5-api-prompts) — Seedance 2.5 prompts
-- [awesome-ai-video-models](https://github.com/Anil-matcha/awesome-ai-video-models) — video model hub
-
-## FAQ
-
-**Is the Seedance 2.6 API available?** Yes, on MuAPI. Join the waitlist on the [Seedance 2.6 page](https://muapi.ai/seedance-2.6) to get access.
-
-**Can I use Seedance today?** Yes: Seedance 2.5 is live on MuAPI at `seedance-2.5-text-to-video` and `seedance-2.5-image-to-video`.
-
-**How do I get a Seedance 2.6 API key?** Create a MuAPI key at [muapi.ai/access-keys](https://muapi.ai/access-keys) and send it as the `x-api-key` header. One key will work for every model.
-
-## Quick start (works today with Seedance 2.5)
-
-```python
-import os, time, requests
-
-BASE = "https://api.muapi.ai/api/v1"
-HEADERS = {"x-api-key": os.environ["MUAPI_API_KEY"], "Content-Type": "application/json"}
-# Use "seedance-2.6-text-to-video" once you have Seedance 2.6 access.
-ENDPOINT = os.getenv("SEEDANCE_ENDPOINT", "seedance-2.5-text-to-video")
-
-r = requests.post(f"{BASE}/{ENDPOINT}", headers=HEADERS, json={
-    "prompt": "A cinematic tracking shot through a city park after rain, soft cloudy light",
-    "resolution": "1080p", "duration": 5, "aspect_ratio": "16:9",
-})
-request_id = r.json()["request_id"]
-
-while True:
-    res = requests.get(f"{BASE}/predictions/{request_id}/result", headers=HEADERS).json()
-    if res["status"] in ("completed", "failed"):
-        break
-    time.sleep(5)
-print(res["outputs"][0])
-```
-
-See the [video generation guide](https://muapi.ai/docs/video-generation) for the full workflow and the [Seedance 2.5 page](https://muapi.ai/seedance-2.5) for supported fields.
-
-<sub>Keywords: Seedance 2.6, Seedance 2.6 API, Seedance 2.6 release date, Seedance 2.6 specs, Seedance 2.6 API key, Seedance 2.6 vs Seedance 2.5.</sub>
-
-> ⚠️ Output must comply with MuAPI's and the underlying provider's terms and applicable law.
+- [MuAPI](https://muapi.ai) — Unified API for image, video, and audio generation across hundreds of AI models.
+- [MuAPI agent skills docs](https://muapi.ai/docs/agent-skills) — How MuAPI's own skills/tool-catalog surface works for agents.
+- [MuAPI access keys](https://muapi.ai/access-keys) — Create a key if you're pairing this catalog with MuAPI's own generative-media API.
+- [awesome-jev-by-typesafe](https://github.com/Anil-matcha/awesome-jev-by-typesafe) — Typed, confidence-aware decision workflows for routing agents and API tools.
+- [No Stairs Please MCP](https://nostairsplease.com/mcp) — Public MCP server for querying US & BC live-music venue capacity, accessibility, and tour-routing data.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).
