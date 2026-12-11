@@ -1,0 +1,82 @@
+provider: imba-wallet
+docs_url: https://api-docs.imbawallet.com/agent
+status: draft
+
+auth:
+  location: header
+  format: "Authorization: Bearer {key}"
+  bad_key_behavior: >-
+    A missing or invalid Bearer token returns HTTP 401 with an empty body on
+    authenticated endpoints such as GET /api/balance. Agents register an Ed25519
+    public key via POST /auth/v1/agent/register and exchange a signed challenge
+    at POST /auth/v1/agent/token for a short-lived Bearer JWT. Read-only docs
+    MCP (https://imbawallet.com/mcp/docs) and OpenAPI 3.0.3
+    (https://imbawallet.com/openapi/agent.json) require no authentication.
+
+pricing:
+  model: per_call
+  amount: 0.0
+  currency: USD
+  free_tier: >-
+    Keyless Docs MCP (https://imbawallet.com/mcp/docs), OpenAPI 3.0.3 spec, and
+    catalog listing endpoints are free. Prepaid catalog purchases (virtual
+    Visa/Mastercard cards, 150+ country travel eSIMs, ~20,000 gift cards, KYT
+    address checks) debit only the human-funded USDT TRC-20 sub-balance with
+    zero crypto-withdrawal endpoints.
+  source_url: https://api-docs.imbawallet.com/agent
+  checked: 2026-12-08
+
+endpoints:
+  - id: imba-wallet.agent-register
+    method: POST
+    path: /auth/v1/agent/register
+    summary: "Self-serve registration of a new spend-only agent account bound to an Ed25519 public key."
+    params:
+      - name: public_key
+        in: body
+        type: string
+        required: true
+        example: "<base64-ed25519-public-key>"
+    note: "Returns an agent_id used for signed token exchange at /auth/v1/agent/token."
+
+  - id: imba-wallet.get-balance
+    method: GET
+    path: /api/balance
+    summary: "Return the agent's current prepaid spendable balances."
+    params: []
+    note: "Prepaid spend-only sub-balance; no crypto-withdrawal endpoints exist on the Agent API."
+
+  - id: imba-wallet.list-card-products
+    method: GET
+    path: /api/card_products
+    summary: "List available 3-D Secure prepaid virtual Visa/Mastercard card products, limits, and issuance fees."
+    params: []
+    note: "Use returned product_id with POST /api/pin/create_card."
+
+  - id: imba-wallet.list-esim-plans
+    method: GET
+    path: /api/esim/plans
+    summary: "List prepaid travel eSIM data plans across 150+ countries with live pricing."
+    params: []
+    note: "Supports instant QR provisioning via POST /api/esim/new_plan5 with an idempotent ext_id."
+
+  - id: imba-wallet.list-gift-offers
+    method: GET
+    path: /api/offers
+    summary: "Search ~20,000 digital gift card SKUs across gaming, retail, travel, and cloud brands."
+    params: []
+    note: "Purchase programmatically via POST /api/purchase with an idempotent ext_id."
+
+  - id: imba-wallet.kyt-quote
+    method: POST
+    path: /api/kyt_quote
+    summary: "Get a paid KYT crypto address risk-screening quote for TRON USDT, ETH, or BTC addresses."
+    params:
+      - name: address
+        in: body
+        type: string
+        required: true
+        example: "T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb"
+    note: "Follow up with POST /api/kyt_check to run the report."
+
+base_url: https://imbawallet.com

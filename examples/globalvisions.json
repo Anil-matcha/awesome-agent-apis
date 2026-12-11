@@ -1,0 +1,476 @@
+{
+  "_captured": "2026-12-08, live responses captured directly from https://aoe-gv-engine.fly.dev (unauthenticated permanent free previews + verified 402 bad-key probe)",
+  "globalvisions.agent-directory": {
+    "request": {
+      "method": "GET",
+      "path": "/v1/agent-directory.json"
+    },
+    "status": 200,
+    "response": {
+      "provider": "Global Visions O\u00dc",
+      "hub_url": "https://globalvisions.it/agent-data/",
+      "price_ladder_all_access": {
+        "nano": {
+          "price_eur": 0.99,
+          "credits": 15,
+          "repeatable_topup": true,
+          "checkout_endpoint": "https://aoe-gv-engine.fly.dev/v1/checkout/nano"
+        },
+        "micro": {
+          "price_eur": 3.0,
+          "credits": 50,
+          "repeatable_topup": true,
+          "checkout_endpoint": "https://aoe-gv-engine.fly.dev/v1/checkout/micro"
+        },
+        "starter": {
+          "price_eur": 9.0,
+          "credits": 250,
+          "repeatable_topup": true,
+          "checkout_endpoint": "https://aoe-gv-engine.fly.dev/v1/checkout/starter"
+        },
+        "pro": {
+          "price_eur": 29.0,
+          "credits": 1200,
+          "repeatable_topup": true,
+          "checkout_endpoint": "https://aoe-gv-engine.fly.dev/v1/checkout/pro"
+        },
+        "scale": {
+          "price_eur": 79.0,
+          "credits": 5000,
+          "repeatable_topup": true,
+          "checkout_endpoint": "https://aoe-gv-engine.fly.dev/v1/checkout/scale"
+        },
+        "agency": {
+          "price_eur": 199.0,
+          "credits": 20000,
+          "repeatable_topup": true,
+          "checkout_endpoint": "https://aoe-gv-engine.fly.dev/v1/checkout/agency"
+        }
+      },
+      "bundle_all_access": {
+        "price_eur": 79.0,
+        "credits": 5000,
+        "scope": "All 10 live international data pods (wildcard X-API-Key)",
+        "checkout_endpoint": "https://aoe-gv-engine.fly.dev/v1/bundle-checkout"
+      },
+      "pods": [
+        {
+          "id": "opp_eu_ted_live_001",
+          "name": "EU TED Public Tenders Intelligence",
+          "region": "EU",
+          "preview": "https://aoe-gv-engine.fly.dev/pods/eu-ted/v1/preview?sector=it_software",
+          "endpoint": "https://aoe-gv-engine.fly.dev/pods/eu-ted/v1/tenders",
+          "openapi": "https://aoe-gv-engine.fly.dev/pods/eu-ted/openapi.json",
+          "checkout_eur_29": "https://aoe-gv-engine.fly.dev/pods/eu-ted/v1/checkout",
+          "http_402_usd": 0.05
+        },
+        {
+          "id": "opp_sec_edgar_live_002",
+          "name": "US SEC EDGAR Corporate & Insider Filings",
+          "region": "US / Global",
+          "preview": "https://aoe-gv-engine.fly.dev/pods/sec-filings/v1/preview?category=material_events&q=AI",
+          "endpoint": "https://aoe-gv-engine.fly.dev/pods/sec-filings/v1/filings",
+          "openapi": "https://aoe-gv-engine.fly.dev/pods/sec-filings/openapi.json",
+          "checkout_eur_29": "https://aoe-gv-engine.fly.dev/pods/sec-filings/v1/checkout",
+          "http_402_usd": 0.05
+        },
+        {
+          "id": "opp_vuln_intel_live_003",
+          "name": "Global CVE & Supply-Chain Security Intel (OSV)",
+          "region": "Global",
+          "preview": "https://aoe-gv-engine.fly.dev/pods/vuln-intel/v1/preview?ecosystem=PyPI&package=langchain",
+          "endpoint": "https://aoe-gv-engine.fly.dev/pods/vuln-intel/v1/advisories",
+          "openapi": "https://aoe-gv-engine.fly.dev/pods/vuln-intel/openapi.json",
+          "checkout_eur_29": "https://aoe-gv-engine.fly.dev/pods/vuln-intel/v1/checkout",
+          "http_402_usd": 0.03
+        }
+      ]
+    }
+  },
+  "globalvisions.sec-filings-preview": {
+    "request": {
+      "method": "GET",
+      "path": "/pods/sec-filings/v1/preview?category=material_events&q=AI"
+    },
+    "status": 200,
+    "response": {
+      "mode": "free_preview_max_3",
+      "count": 3,
+      "records": [
+        {
+          "record_id": "sec_0001477932-26-004189",
+          "accession_number": "0001477932-26-004189",
+          "entity_name": "KIDZ AI Inc.  (KIDZ, KIDZW)  (CIK 0002022308)",
+          "cik": "2022308",
+          "form_type": "8-K",
+          "file_date": "2026-07-06",
+          "period_ending": "2026-07-06",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2022308/000147793226004189/0001477932-26-004189-index.htm",
+          "verified_at": "2026-12-08T07:10:54.081422+00:00"
+        },
+        {
+          "record_id": "sec_0001443646-23-000220",
+          "accession_number": "0001443646-23-000220",
+          "entity_name": "Booz Allen Hamilton Holding Corp  (BAH)  (CIK 0001443646)",
+          "cik": "1443646",
+          "form_type": "8-K",
+          "file_date": "2023-10-10",
+          "period_ending": "2023-10-10",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1443646/000144364623000220/0001443646-23-000220-index.htm",
+          "verified_at": "2026-12-08T07:10:54.081422+00:00"
+        },
+        {
+          "record_id": "sec_0001193125-25-156632",
+          "accession_number": "0001193125-25-156632",
+          "entity_name": "CSLM ACQUISITION CORP.  (CSLMF, CSLRF, CSLUF, CSLWF)  (CIK 0001875493)",
+          "cik": "1875493",
+          "form_type": "8-K",
+          "file_date": "2025-07-08",
+          "period_ending": "2025-07-08",
+          "items": [
+            "7.01",
+            "9.01"
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1875493/000119312525156632/0001193125-25-156632-index.htm",
+          "verified_at": "2026-12-08T07:10:54.081422+00:00"
+        }
+      ]
+    }
+  },
+  "globalvisions.macro-fx-preview": {
+    "request": {
+      "method": "GET",
+      "path": "/pods/macro-fx/v1/preview?base=USD"
+    },
+    "status": 200,
+    "response": {
+      "mode": "free_preview_max_3",
+      "fx": {
+        "source": "European Central Bank via Frankfurter v1",
+        "base": "USD",
+        "reference_date": "2026-12-07",
+        "count": 3,
+        "pairs": [
+          {
+            "pair": "USD/EUR",
+            "rate": 0.92039,
+            "delta_30d_bps": 276.1
+          },
+          {
+            "pair": "USD/GBP",
+            "rate": 0.77009,
+            "delta_30d_bps": 307.6
+          },
+          {
+            "pair": "USD/JPY",
+            "rate": 160.43,
+            "delta_30d_bps": 132.6
+          }
+        ],
+        "verified_at": "2026-12-08T07:10:54.209036+00:00"
+      },
+      "us_treasury_top3": [
+        {
+          "record_id": "ust_2026-11-30_treasury_bills",
+          "record_date": "2026-11-30",
+          "security_type": "Marketable",
+          "security_desc": "Treasury Bills",
+          "avg_interest_rate_pct": 4.101,
+          "verified_at": "2026-12-08T07:10:54.975854+00:00"
+        },
+        {
+          "record_id": "ust_2026-11-30_treasury_notes",
+          "record_date": "2026-11-30",
+          "security_type": "Marketable",
+          "security_desc": "Treasury Notes",
+          "avg_interest_rate_pct": 3.451,
+          "verified_at": "2026-12-08T07:10:54.975854+00:00"
+        },
+        {
+          "record_id": "ust_2026-11-30_treasury_bonds",
+          "record_date": "2026-11-30",
+          "security_type": "Marketable",
+          "security_desc": "Treasury Bonds",
+          "avg_interest_rate_pct": 3.495,
+          "verified_at": "2026-12-08T07:10:54.975854+00:00"
+        }
+      ]
+    }
+  },
+  "globalvisions.defi-yields-preview": {
+    "request": {
+      "method": "GET",
+      "path": "/pods/defi-intel/v1/preview?stablecoin_only=true"
+    },
+    "status": 200,
+    "response": {
+      "mode": "free_preview_max_3",
+      "count": 3,
+      "records": [
+        {
+          "record_id": "defi_pool_6ad2e184-6227-5e58-9fa5-3d1026fbfc35",
+          "pool_id": "6ad2e184-6227-5e58-9fa5-3d1026fbfc35",
+          "chain": "RISE",
+          "project": "risex",
+          "symbol": "USDC.E",
+          "tvl_usd": 5092213.0,
+          "apy_total": 87.15,
+          "apy_base": 87.15,
+          "apy_reward": 0.0,
+          "reward_dependency_pct": 0.0,
+          "apy_delta_1d": 10.00349,
+          "apy_delta_7d": 66.74927,
+          "stablecoin": true,
+          "il_risk": "no",
+          "exposure": "single",
+          "risk_adjusted_score": 584.51,
+          "verified_at": "2026-12-08T07:10:55.848594+00:00"
+        },
+        {
+          "record_id": "defi_pool_4c29f645-12db-461f-a1d7-16900d624271",
+          "pool_id": "4c29f645-12db-461f-a1d7-16900d624271",
+          "chain": "Ethereum",
+          "project": "yearn-finance",
+          "symbol": "YBOLD",
+          "tvl_usd": 6412073.0,
+          "apy_total": 34.17,
+          "apy_base": 34.17,
+          "apy_reward": 0.0,
+          "reward_dependency_pct": 0.0,
+          "apy_delta_1d": 0.54224,
+          "apy_delta_7d": 1.31095,
+          "stablecoin": true,
+          "il_risk": "no",
+          "exposure": "single",
+          "risk_adjusted_score": 232.61,
+          "verified_at": "2026-12-08T07:10:55.848594+00:00"
+        },
+        {
+          "record_id": "defi_pool_3e78432a-f58b-46b2-ba69-1b446efc3e21",
+          "pool_id": "3e78432a-f58b-46b2-ba69-1b446efc3e21",
+          "chain": "BSC",
+          "project": "unitas-usdu",
+          "symbol": "SUSDU",
+          "tvl_usd": 20219184.0,
+          "apy_total": 23.22,
+          "apy_base": 23.22,
+          "apy_reward": 0.0,
+          "reward_dependency_pct": 0.0,
+          "apy_delta_1d": 5.84066,
+          "apy_delta_7d": 11.41801,
+          "stablecoin": true,
+          "il_risk": "no",
+          "exposure": "single",
+          "risk_adjusted_score": 169.61,
+          "verified_at": "2026-12-08T07:10:55.848594+00:00"
+        }
+      ]
+    }
+  },
+  "globalvisions.prediction-arb-preview": {
+    "request": {
+      "method": "GET",
+      "path": "/pods/prediction-arb/v1/preview"
+    },
+    "status": 200,
+    "response": {
+      "mode": "free_preview_max_3",
+      "count": 3,
+      "records": [
+        {
+          "record_id": "poly_3215007",
+          "market_id": "3215007",
+          "question": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+          "outcomes": [
+            "Yes",
+            "No"
+          ],
+          "outcome_prices": [
+            0.0145,
+            0.9855
+          ],
+          "probability_sum": 1.0,
+          "rebalance_edge_bps": 0.0,
+          "volume_24h_usd": 2474718.97,
+          "liquidity_usd": 1118092.39,
+          "volume_to_liquidity_ratio": 2.213,
+          "end_date": "2026-12-09T23:59:00Z",
+          "source_url": "https://polymarket.com/event/will-there-be-no-change-in-fed-interest-rates-after-the-december-2026-meeting-20260729232808635",
+          "verified_at": "2026-12-08T07:10:56.289465+00:00"
+        },
+        {
+          "record_id": "poly_3215006",
+          "market_id": "3215006",
+          "question": "Will the Fed decrease interest rates by 25 bps after the December 2026 meeting?",
+          "outcomes": [
+            "Yes",
+            "No"
+          ],
+          "outcome_prices": [
+            0.0015,
+            0.9985
+          ],
+          "probability_sum": 1.0,
+          "rebalance_edge_bps": 0.0,
+          "volume_24h_usd": 2126248.15,
+          "liquidity_usd": 347501.07,
+          "volume_to_liquidity_ratio": 6.119,
+          "end_date": "2026-12-09T23:59:00Z",
+          "source_url": "https://polymarket.com/event/will-the-fed-decrease-interest-rates-by-25-bps-after-the-december-2026-meeting-20260729232808634",
+          "verified_at": "2026-12-08T07:10:56.289465+00:00"
+        },
+        {
+          "record_id": "poly_3215008",
+          "market_id": "3215008",
+          "question": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
+          "outcomes": [
+            "Yes",
+            "No"
+          ],
+          "outcome_prices": [
+            0.9785,
+            0.0215
+          ],
+          "probability_sum": 1.0,
+          "rebalance_edge_bps": 0.0,
+          "volume_24h_usd": 1853077.87,
+          "liquidity_usd": 1712199.88,
+          "volume_to_liquidity_ratio": 1.082,
+          "end_date": "2026-12-09T23:59:00Z",
+          "source_url": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-december-2026-meeting-20260729232808636",
+          "verified_at": "2026-12-08T07:10:56.289465+00:00"
+        }
+      ]
+    }
+  },
+  "globalvisions.vuln-intel-preview": {
+    "request": {
+      "method": "GET",
+      "path": "/pods/vuln-intel/v1/preview"
+    },
+    "status": 200,
+    "response": {
+      "mode": "free_preview_max_3",
+      "count": 3,
+      "records": [
+        {
+          "record_id": "osv_GHSA-2qmj-7962-cjq8",
+          "advisory_id": "GHSA-2qmj-7962-cjq8",
+          "cves": [
+            "CVE-2023-36258"
+          ],
+          "ecosystem": "PyPI",
+          "package": "langchain",
+          "summary": "langchain arbitrary code execution vulnerability",
+          "published": "2023-07-03T21:30:57Z",
+          "modified": "2024-11-22T23:04:53.400191Z",
+          "severity": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+            },
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+            }
+          ],
+          "fixed_versions": [
+            "0.0.247"
+          ],
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2023-36258",
+            "https://github.com/langchain-ai/langchain/issues/5872",
+            "https://github.com/langchain-ai/langchain/issues/5872#issuecomment-1697785619",
+            "https://github.com/langchain-ai/langchain/pull/6003"
+          ],
+          "source_url": "https://osv.dev/vulnerability/GHSA-2qmj-7962-cjq8",
+          "verified_at": "2026-12-08T07:10:57.379512+00:00"
+        },
+        {
+          "record_id": "osv_GHSA-3644-q5cj-c5c7",
+          "advisory_id": "GHSA-3644-q5cj-c5c7",
+          "cves": [
+            "CVE-2026-45134"
+          ],
+          "ecosystem": "PyPI",
+          "package": "langchain",
+          "summary": "LangSmith SDK: Public prompt pull deserializes untrusted manifests without trust boundary warning",
+          "published": "2026-05-13T15:29:30Z",
+          "modified": "2026-09-10T03:51:04.416695616Z",
+          "severity": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:L/A:N"
+            }
+          ],
+          "fixed_versions": [
+            "0.3.30",
+            "0.6.0",
+            "0.8.0",
+            "1.0.7"
+          ],
+          "references": [
+            "https://github.com/langchain-ai/langsmith-sdk/security/advisories/GHSA-3644-q5cj-c5c7",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-45134",
+            "https://github.com/langchain-ai/langsmith-sdk"
+          ],
+          "source_url": "https://osv.dev/vulnerability/GHSA-3644-q5cj-c5c7",
+          "verified_at": "2026-12-08T07:10:57.379512+00:00"
+        },
+        {
+          "record_id": "osv_GHSA-3hjh-jh2h-vrg6",
+          "advisory_id": "GHSA-3hjh-jh2h-vrg6",
+          "cves": [
+            "CVE-2024-2965"
+          ],
+          "ecosystem": "PyPI",
+          "package": "langchain",
+          "summary": "Denial of service in langchain-community",
+          "published": "2024-06-06T21:30:36Z",
+          "modified": "2026-07-13T16:43:37.506313050Z",
+          "severity": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.0/AV:P/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+            }
+          ],
+          "fixed_versions": [
+            "0.2.5"
+          ],
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2024-2965",
+            "https://github.com/langchain-ai/langchain/pull/22903",
+            "https://github.com/langchain-ai/langchain/commit/73c42306745b0831aa6fe7fe4eeb70d2c2d87a82",
+            "https://github.com/langchain-ai/langchain/commit/9a877c7adbd06f90a2518152f65b562bd90487cc"
+          ],
+          "source_url": "https://osv.dev/vulnerability/GHSA-3hjh-jh2h-vrg6",
+          "verified_at": "2026-12-08T07:10:57.379512+00:00"
+        }
+      ]
+    }
+  },
+  "globalvisions.sec-filings-bad-key": {
+    "request": {
+      "method": "GET",
+      "path": "/pods/sec-filings/v1/filings",
+      "headers": {
+        "X-API-Key": "<invalid_or_missing>"
+      }
+    },
+    "status": 402,
+    "response": {
+      "error": "payment_required",
+      "opportunity_id": "opp_sec_edgar_live_002",
+      "price_usd": 0.05,
+      "buy_api_key_pack": "POST /pods/sec-filings/v1/checkout (EUR 29 / 1,000 calls) or POST /v1/bundle-checkout (EUR 79 All-Access)"
+    }
+  }
+}

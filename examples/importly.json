@@ -1,0 +1,71 @@
+{
+  "_captured": "2026-12-11, real responses from https://api.importly.io with a live key; the key itself is not shown and nothing else is redacted",
+  "importly.basic-metadata": {
+    "request": {
+      "method": "POST",
+      "path": "/metadata/basic",
+      "body": {
+        "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+      }
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "jobId": "e0d9a346-b02d-446b-a5dd-77f2688cfc5c",
+        "status": "queued",
+        "message": "Basic metadata request queued."
+      }
+    },
+    "poll": {
+      "request": {
+        "method": "GET",
+        "path": "/metadata/basic/status?id=e0d9a346-b02d-446b-a5dd-77f2688cfc5c"
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "jobId": "e0d9a346-b02d-446b-a5dd-77f2688cfc5c",
+          "status": "completed",
+          "result": {
+            "title": "Me at the zoo",
+            "isLive": false,
+            "duration": 19,
+            "thumbnail": "https://i.ytimg.com/vi/jNQXAC9IVRw/hqdefault.jpg?sqp=-oaymwEmCOADEOgC8quKqQMa8AEB-AG-AoAC8AGKAgwIABABGFUgWShlMA8=&rs=AOn4CLA9eLBatYv9WbkD4BbZ2Im-biSPTw"
+          }
+        }
+      }
+    }
+  },
+  "importly.balance": {
+    "request": {
+      "method": "GET",
+      "path": "/balance"
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "balance": 2.053,
+        "currency": "USD"
+      }
+    }
+  },
+  "_bad_key": {
+    "request": {
+      "method": "GET",
+      "path": "/balance",
+      "headers": {
+        "Authorization": "Bearer <deliberately invalid key>"
+      }
+    },
+    "status": 401,
+    "response": {
+      "success": false,
+      "error": "Invalid API key",
+      "code": "UNAUTHORIZED",
+      "documentationUrl": "https://www.importly.io/docs/errors/unauthorized"
+    }
+  }
+}

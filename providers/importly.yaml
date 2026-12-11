@@ -1,0 +1,139 @@
+provider: importly
+docs_url: https://www.importly.io/docs
+status: draft
+
+auth:
+  location: header
+  format: "Authorization: Bearer {key}"
+  bad_key_behavior: >-
+    A bad key returns a real HTTP 401 with a JSON body: {"success": false,
+    "error": "Invalid API key", "code": "UNAUTHORIZED", "documentationUrl":
+    "https://www.importly.io/docs/errors/unauthorized"}. A missing or malformed
+    Authorization header is also a 401, with error "Missing or invalid
+    Authorization header. Must be in format: Bearer YOUR_API_KEY" and the same
+    code. Every error uses this {"success": false, "error", "code"} envelope with
+    a matching HTTP status, so status-code checks are reliable.
+
+pricing:
+  model: credits
+  amount: 0.0
+  currency: USD
+  free_tier: "$3 of credit on sign-up, no card. Usage-metered against a prepaid balance: imports $0.002 per MB downloaded ($2.05/GB, $0.01 minimum), full or basic metadata and each collection listing page $0.003, transcripts $0.003 for captions or $0.01 per started minute for speech-to-text. Failed jobs are free except a $0.003 price check. Top up from the dashboard."
+  source_url: https://www.importly.io/pricing
+  checked: 2026-12-10
+
+endpoints:
+  - id: importly.import
+    method: POST
+    path: /import
+    summary: "Download media from any video or audio URL to hosted storage or your own S3 bucket, at a chosen quality, optionally with a transcript."
+    params:
+      - name: url
+        in: body
+        type: string
+        required: true
+        example: "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+      - name: videoQuality
+        in: body
+        type: string
+        required: false
+        example: "1080p"
+      - name: includeTranscript
+        in: body
+        type: boolean
+        required: false
+        example: false
+      - name: maxCostDollars
+        in: body
+        type: number
+        required: false
+        example: 0.05
+      - name: webhookUrl
+        in: body
+        type: string
+        required: false
+        example: "https://example.com/hooks/importly"
+    note: >-
+      Returns a jobId immediately; poll GET /import/status?id={jobId} or receive a webhook.
+      Priced on bytes downloaded; maxCostDollars caps the whole request and the price is
+      checked before anything downloads (a too-low cap is a 400, nothing charged).
+  - id: importly.transcribe
+    method: POST
+    path: /transcribe
+    summary: "Transcribe any media URL from its own captions or built-in speech-to-text, with timestamped segments and optional speaker labels."
+    params:
+      - name: url
+        in: body
+        type: string
+        required: true
+        example: "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+      - name: mode
+        in: body
+        type: string
+        required: false
+        example: "auto"
+      - name: wait
+        in: body
+        type: boolean
+        required: false
+        example: true
+      - name: speakerLabels
+        in: body
+        type: boolean
+        required: false
+        example: false
+    note: >-
+      mode is auto (captions, else speech-to-text), captions (fail if none, no charge) or ai
+      (always speech-to-text). wait:true returns the transcript in the same request when it
+      finishes in time (up to 60s), else returns a jobId to poll at GET /transcribe/status.
+  - id: importly.metadata
+    method: POST
+    path: /metadata
+    summary: "Full source metadata for a URL (uploader, thumbnails, stats) plus downloadOptions listing each quality's file size and cost, without downloading."
+    params:
+      - name: url
+        in: body
+        type: string
+        required: true
+        example: "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+    note: "Returns a jobId; poll GET /metadata/status?id={jobId}. $0.003. For just title/duration/thumbnail use /metadata/basic."
+  - id: importly.basic-metadata
+    method: POST
+    path: /metadata/basic
+    summary: "Fast title, duration and thumbnail lookup for a URL; check a link works and how long it is before a larger job."
+    params:
+      - name: url
+        in: body
+        type: string
+        required: true
+        example: "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+    note: "Returns a jobId; poll GET /metadata/basic/status?id={jobId}. $0.003. A live stream returns isLive:true/duration:null; a playlist page is a 400 PLAYLIST_NOT_SUPPORTED - list it with /collection."
+  - id: importly.collection
+    method: POST
+    path: /collection
+    summary: "List the items of a playlist, channel, profile, album or podcast feed link, a page at a time, each with a url you can pass to /import, /transcribe or /metadata."
+    params:
+      - name: url
+        in: body
+        type: string
+        required: true
+        example: "https://www.youtube.com/playlist?list=PL590L5WQmH8dpP0RyH5pCfIWVL7cgoR_r"
+      - name: limit
+        in: body
+        type: integer
+        required: false
+        example: 50
+      - name: cursor
+        in: body
+        type: string
+        required: false
+        example: ""
+    note: "Returns a jobId; poll GET /collection/status?id={jobId}. $0.003 per page (up to 200 items). For the next page send the same url with the previous result's nextCursor (null on the last page)."
+  - id: importly.balance
+    method: GET
+    path: /balance
+    summary: "Read the remaining prepaid credit balance; free to call. Use it as a pre-flight check before large jobs."
+    params: []
+    note: ""
+
+base_url: https://api.importly.io

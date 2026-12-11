@@ -1,0 +1,72 @@
+provider: mint
+docs_url: https://docs.mint.gg/developers/quickstart
+status: draft
+
+auth:
+  location: header
+  format: "Authorization: Bearer {key}"
+  bad_key_behavior: >-
+    Returns HTTP 401 with an RFC 7807 Problem Details JSON envelope:
+    {"type":"https://api.mint.gg/problems/invalid-api-key","title":"Invalid API key","status":401,"detail":"Provide a Mint API key as a Bearer token.","instance":"/v1/assets","how_to_fix":"Create an API key at https://platform.mint.gg (API keys) and send it as Authorization: Bearer <key>."}.
+    GET /v1/health is public and returns HTTP 200 without authentication.
+
+pricing:
+  model: credits
+  amount: 0.0
+  currency: USD
+  free_tier: "GET /v1/health and ~5,470 CC0 1.0 GLB 3D models at https://mint.gg/free-3d-models (public JSON catalog at https://mint.gg/free-3d-models/catalog.json) require no API key or payment. Custom 3D model generation and revision require a Mint account and Mint Credits (preview exact credit cost first via POST /v1/pricing:estimate)."
+  source_url: https://mint.gg/pricing
+  checked: 2026-12-08
+
+endpoints:
+  - id: mint.health
+    method: GET
+    path: /v1/health
+    summary: "Check API availability and discover docs, API key portal, and remote MCP server (https://mcp.mint.gg/mcp) without authentication."
+    params: []
+    note: "Public endpoint; returns HTTP 200 JSON."
+
+  - id: mint.pricing-estimate
+    method: POST
+    path: /v1/pricing:estimate
+    summary: "Estimate Mint Credits required for a generation operation without starting work."
+    params: []
+    note: "Requires Authorization: Bearer <key>. Full request schema in https://api.mint.gg/openapi.json."
+
+  - id: mint.modeler-generate
+    method: POST
+    path: /v1/modeler:generate
+    summary: "Start an asynchronous text-to-3D or image-to-3D static GLB model generation job and return an operation to poll."
+    params:
+      - name: prompt
+        in: body
+        type: string
+        required: true
+        example: "A weathered oak wooden barrel with iron bands"
+    note: "Requires Authorization: Bearer <key> and Mint Credits; poll GET /v1/operations/{operationId} until completed, then download the delivered GLB."
+
+  - id: mint.modeler-revise
+    method: POST
+    path: /v1/modeler/{modelId}:revise
+    summary: "Revise an owned Mint Modeler asset into a new static GLB model."
+    params:
+      - name: modelId
+        in: path
+        type: string
+        required: true
+        example: "mod_123"
+    note: "Requires Authorization: Bearer <key> and Mint Credits."
+
+  - id: mint.get-operation
+    method: GET
+    path: /v1/operations/{operationId}
+    summary: "Poll the status and output asset references of an asynchronous generation or revision operation."
+    params:
+      - name: operationId
+        in: path
+        type: string
+        required: true
+        example: "op_123"
+    note: "Requires Authorization: Bearer <key>."
+
+base_url: https://api.mint.gg

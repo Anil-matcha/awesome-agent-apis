@@ -1,0 +1,115 @@
+provider: globalvisions
+docs_url: https://globalvisions.it/agent-data/
+status: draft
+
+auth:
+  location: header
+  format: "X-API-Key: {key}"
+  bad_key_behavior: >-
+    Unauthenticated /v1/agent-directory.json and /pods/*/v1/preview endpoints require no key
+    and return HTTP 200. Calling a paid full-record endpoint (such as /pods/sec-filings/v1/filings)
+    with a missing or invalid X-API-Key returns a real HTTP 402 Payment Required with a JSON body:
+    {"error": "payment_required", "opportunity_id": "opp_sec_edgar_live_002", "price_usd": 0.05,
+    "buy_api_key_pack": "POST /pods/sec-filings/v1/checkout (EUR 29 / 1,000 calls) or
+    POST /v1/bundle-checkout (EUR 79 All-Access)"}.
+
+pricing:
+  model: credits
+  amount: 0.99
+  currency: EUR
+  free_tier: >-
+    Permanent free unauthenticated preview endpoints across all 10 data pods returning up to
+    3 normalized records per call with no signup, API key, or payment details required.
+  source_url: https://globalvisions.it/agent-data/
+  checked: 2026-12-08
+  note: >-
+    All-Access prepaid credit ladder: EUR 0.99 (15 calls), EUR 3 (50 calls), EUR 9 (250 calls),
+    EUR 29 (1,200 calls), EUR 79 (5,000 calls), EUR 199 (20,000 calls), up to 50 records per call;
+    machine-readable pricing catalog at GET /v1/agent-directory.json.
+
+endpoints:
+  - id: globalvisions.agent-directory
+    method: GET
+    path: /v1/agent-directory.json
+    summary: "Fetch the machine-readable catalog of all 10 live data pods, preview/paid paths, and EUR pricing packs (no auth required)."
+    params: []
+    note: "Returns JSON with price_ladder_all_access, bundle_all_access, and pods[] metadata."
+
+  - id: globalvisions.sec-filings-preview
+    method: GET
+    path: /pods/sec-filings/v1/preview
+    summary: "Permanent free 3-record preview of normalized US SEC EDGAR filings (8-K material events, Form 4 insider trades, 10-K/10-Q, SC 13D)."
+    params:
+      - name: category
+        in: query
+        type: string
+        required: false
+        example: "material_events"
+      - name: q
+        in: query
+        type: string
+        required: false
+        example: "AI"
+    note: "No API key required; returns up to 3 records per call with source_url and filing metadata."
+
+  - id: globalvisions.macro-fx-preview
+    method: GET
+    path: /pods/macro-fx/v1/preview
+    summary: "Permanent free preview of European Central Bank (ECB via Frankfurter) reference FX rates and 30-day bps deltas."
+    params:
+      - name: base
+        in: query
+        type: string
+        required: false
+        example: "USD"
+    note: "No API key required; returns reference_date and up to 3 currency pairs."
+
+  - id: globalvisions.defi-yields-preview
+    method: GET
+    path: /pods/defi-intel/v1/preview
+    summary: "Permanent free 3-record preview of DeFiLlama yield pools with organic vs. reward APY and TVL depth."
+    params:
+      - name: stablecoin_only
+        in: query
+        type: boolean
+        required: false
+        example: true
+    note: "No API key required; capped at 3 records in preview mode."
+
+  - id: globalvisions.prediction-arb-preview
+    method: GET
+    path: /pods/prediction-arb/v1/preview
+    summary: "Permanent free 3-record preview of Polymarket probability-sum divergence (bps) and 24h volume velocity signals."
+    params: []
+    note: "No API key required; returns structured Polymarket market snapshots."
+
+  - id: globalvisions.vuln-intel-preview
+    method: GET
+    path: /pods/vuln-intel/v1/preview
+    summary: "Permanent free 3-record preview of normalized OSV and CISA KEV vulnerability advisories with affected packages and CVE IDs."
+    params: []
+    note: "No API key required; returns ecosystem, package, and CVE identifiers."
+
+  - id: globalvisions.sec-filings
+    method: GET
+    path: /pods/sec-filings/v1/filings
+    summary: "Query up to 50 normalized US SEC EDGAR filings per call using a prepaid X-API-Key."
+    params:
+      - name: category
+        in: query
+        type: string
+        required: false
+        example: "material_events"
+      - name: q
+        in: query
+        type: string
+        required: false
+        example: "AI"
+      - name: limit
+        in: query
+        type: integer
+        required: false
+        example: 25
+    note: "Requires X-API-Key header; returns HTTP 402 JSON payment_required envelope if missing or invalid."
+
+base_url: https://aoe-gv-engine.fly.dev

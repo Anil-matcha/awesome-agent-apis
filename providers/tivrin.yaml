@@ -1,0 +1,97 @@
+provider: tivrin
+docs_url: https://tivrin.com/openapi.json
+status: draft
+
+auth:
+  location: header
+  format: "None required for public read-only endpoints (optional User-Agent header recommended)"
+  bad_key_behavior: >-
+    Public endpoints require no API key and return HTTP 200 JSON directly.
+    Exceeding anonymous rate limits returns HTTP 429 with {"ok": false, "error": "..."}.
+
+pricing:
+  model: free
+  amount: 0.0
+  currency: USD
+  free_tier: "Zero-auth read-only public access to job search, stated-salary benchmarks, employer badge lookup, and RSS/JSON feeds."
+  source_url: https://tivrin.com/connector
+  checked: 2026-12-06
+
+endpoints:
+  - id: tivrin.search-jobs
+    method: GET
+    path: /api/widget/jobs
+    summary: "Search live verified direct-employer open roles across 33,000+ company career sites."
+    params:
+      - name: topic
+        in: query
+        type: string
+        required: false
+        example: "remote"
+      - name: role
+        in: query
+        type: string
+        required: false
+        example: "Software Engineer"
+      - name: city
+        in: query
+        type: string
+        required: false
+        example: "London"
+      - name: remote
+        in: query
+        type: string
+        required: false
+        example: "true"
+      - name: limit
+        in: query
+        type: integer
+        required: false
+        example: 10
+    note: "Topics: remote, tech, ai-ml, finance, freshers, internships, gulf, global."
+
+  - id: tivrin.salary-benchmarks
+    method: GET
+    path: /api/public/salary-benchmarks
+    summary: "Retrieve live employer-stated median, P25, and P75 salary benchmarks by role, city, and experience band."
+    params:
+      - name: role
+        in: query
+        type: string
+        required: false
+        example: "software"
+      - name: city
+        in: query
+        type: string
+        required: false
+        example: "Bengaluru"
+      - name: experience
+        in: query
+        type: string
+        required: false
+        example: "3-7"
+      - name: currency
+        in: query
+        type: string
+        required: false
+        example: "USD"
+    note: "Computed strictly from live open full-time postings stating pay (capped at 3 postings per employer)."
+
+  - id: tivrin.badge-search
+    method: GET
+    path: /api/employers/badge-search
+    summary: "Search actively hiring employers with live open-role counts and embeddable SVG hiring badge URLs."
+    params:
+      - name: q
+        in: query
+        type: string
+        required: false
+        example: "stripe"
+      - name: limit
+        in: query
+        type: integer
+        required: false
+        example: 10
+    note: "Returns canonical company profile URLs plus dark/light SVG badge endpoints."
+
+base_url: https://tivrin.com
