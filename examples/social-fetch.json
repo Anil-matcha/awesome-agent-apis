@@ -1,0 +1,48 @@
+{
+  "_captured": "2026-12-14, real response from https://api.socialfetch.dev with a free-credit key; the key is not included",
+  "social-fetch.get-youtube-channel": {
+    "request": {
+      "method": "GET",
+      "path": "/v1/youtube/channel",
+      "query": {
+        "handle": "@YouTube"
+      }
+    },
+    "status": 200,
+    "response": {
+      "data": {
+        "lookupStatus": "found",
+        "channel": {
+          "platform": "youtube",
+          "handle": "YouTube",
+          "displayName": "YouTube",
+          "bio": "YouTube Recap 2026 is here ✨",
+          "avatarUrl": "https://yt3.googleusercontent.com/dGNn7Pvba_vNjZOsQ7mgIBxiRipRV6hresM8ZsYP3fwvEBULYUip7cXyBUa3nx0HK7OwCRYd4w=s68-c-k-c0x00ffffff-no-rj",
+          "bannerUrl": "https://yt3.googleusercontent.com/-YjSH2IEEZ3SqP42GeENWFFoarNOmKlm5NsQaQwngjFofveSgT56OPygQIE1g89oQpmcxY89sg=w2560-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
+          "verified": true,
+          "profileUrl": "http://www.youtube.com/@YouTube",
+          "platformUserId": "UCBR8-60-B28hp2BmDPdntcQ",
+          "country": "United States",
+          "email": null,
+          "hasBusinessEmail": false,
+          "externalLinks": [
+            "https://blog.youtube/creator-and-artist-stories",
+            "https://instagram.com/youtube",
+            "https://tiktok.com/@youtube",
+            "https://youtube.com/user/youtube?sub_confirmation=1"
+          ]
+        },
+        "metrics": {
+          "subscribers": 46900000,
+          "videos": 1767,
+          "views": 1461212299
+        }
+      },
+      "meta": {
+        "requestId": "req_01a276aa-0df3-77c7-a1d3-61a59f04bc8b",
+        "creditsCharged": 1,
+        "version": "v1"
+      }
+    }
+  }
+}
