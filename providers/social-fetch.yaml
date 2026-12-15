@@ -1,0 +1,54 @@
+provider: social-fetch
+docs_url: https://www.socialfetch.dev/docs
+status: draft
+
+auth:
+  location: header
+  format: "x-api-key: {key}"
+  bad_key_behavior: >-
+    A bad key returns a real HTTP 401 with a JSON error envelope:
+    {"error": {"code": "unauthorized", "message": "Invalid API key.", "requestId": "..."}}.
+    A request with no key at all returns HTTP 402 with code payment_required and the
+    message "Missing API key. Include a valid x-api-key header to bill credits."
+    (the route also accepts x402 payment, which is why a missing key is a 402 and not
+    a 401). Branch on error.code, not on the message. Many lookups return HTTP 200 with
+    data.lookupStatus set to found or not_found, so a 200 does not always mean the
+    thing was found.
+
+pricing:
+  model: credits
+  amount: 14.0
+  currency: USD
+  free_tier: "100 credits on sign-up, no card required. 250 more credits if you save a card (nothing is charged)."
+  source_url: https://www.socialfetch.dev/pricing
+  checked: 2026-12-15
+  note: "Credit packs never expire: 1,000 credits for $14, 25,000 for $59, 230,000 for $379. Monthly plans start at $29. Each route lists its own credit cost; the channel lookup below costs 1 credit, and a not_found answer is still charged. meta.creditsCharged in every response shows what the call cost."
+
+endpoints:
+  - id: social-fetch.get-youtube-channel
+    method: GET
+    path: /v1/youtube/channel
+    summary: "Public YouTube channel profile and subscriber, video and view totals, from a handle, channel id or channel URL."
+    params:
+      - name: handle
+        in: query
+        type: string
+        required: false
+        example: "@YouTube"
+      - name: channelId
+        in: query
+        type: string
+        required: false
+      - name: url
+        in: query
+        type: string
+        required: false
+        example: "https://www.youtube.com/@YouTube"
+    note: >-
+      Send one of handle, channelId or url. The response envelope is { data, meta }.
+      data.lookupStatus is found or not_found. Other routes cover profiles, posts,
+      comments, transcripts and search on TikTok, Instagram, X, Reddit, LinkedIn and
+      more, all with the same envelope. Public data only. A hosted MCP server is
+      available at https://api.socialfetch.dev/mcp (OAuth, or the same x-api-key header).
+
+base_url: https://api.socialfetch.dev
