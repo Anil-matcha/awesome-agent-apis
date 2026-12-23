@@ -1,0 +1,51 @@
+provider: martllm
+docs_url: https://martllm.com/docs
+status: draft
+
+auth:
+  location: header
+  format: "Authorization: Bearer {key}"
+  bad_key_behavior: "401 with a JSON error object, never a 200. Missing key gives code missing_api_key, a malformed key gives invalid_api_key, both type authentication_error. A real but unpaid key is a separate 402 with code insufficient_balance."
+
+pricing:
+  model: per_call
+  amount: 0.0102
+  currency: USD
+  free_tier: "none; prepaid from $5. Model list and quoting work without a key or balance."
+  source_url: https://martllm.com/pricing
+  checked: 2026-12-23
+
+endpoints:
+  - id: martllm.image-generate
+    method: POST
+    path: /v1/images/generations
+    summary: "Render an image from a prompt or reference and get back an artifact URL."
+    params:
+      - name: model
+        in: body
+        type: string
+        required: true
+        example: "black-forest-labs/flux-2-klein-9b-text-to-image"
+      - name: prompt
+        in: body
+        type: string
+        required: true
+        example: "product shot of a candle"
+      - name: max_cost
+        in: body
+        type: number
+        required: false
+        example: 0.05
+    note: "max_cost refuses the call before spending if the quote exceeds it, and returns 400 with the quote in the message. artifact URLs need the same Bearer key to download."
+  - id: martllm.models-list
+    method: GET
+    path: /v1/models
+    summary: "List models with per-unit price; works without a key or balance."
+    params:
+      - name: type
+        in: query
+        type: string
+        required: false
+        example: "image"
+
+base_url: https://api.martllm.com
