@@ -1,0 +1,29 @@
+{
+  "_captured": "2026-12-29, real response from https://api.leadsets.ai with an API key; count-only request, no personal data returned.",
+  "leadsets.search-companies": {
+    "request": {
+      "method": "POST",
+      "path": "/v1/companies/search",
+      "body": {
+        "industry": [
+          "saas"
+        ],
+        "country": [
+          "US"
+        ],
+        "count_only": true
+      }
+    },
+    "status": 200,
+    "response": {
+      "count": 10000,
+      "count_capped": true,
+      "usage": {
+        "search_records_counted": 0,
+        "free_search_records_left": 0,
+        "free_calls_left": 945
+      },
+      "request_id": "req_a2c18bd6eb16"
+    }
+  }
+}

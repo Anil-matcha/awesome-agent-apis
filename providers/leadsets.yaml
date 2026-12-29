@@ -1,0 +1,74 @@
+provider: leadsets
+docs_url: https://www.leadsets.ai/docs
+status: draft
+auth:
+  location: header
+  format: 'Authorization: Bearer {key}'
+  bad_key_behavior: 'An invalid key on POST /v1/companies/search returned HTTP 401 with {"error":{"type":"unauthorized","message":"Unsupported
+    credential. Use an API key (...).","charged":0},"request_id":null}. A missing key on GET /v1/usage returned
+    HTTP 401 with error.type "unauthorized", message "Missing API key. Send Authorization: Bearer ...", charged
+    0, and request_id null.'
+pricing:
+  model: flat_subscription
+  amount: 29.0
+  currency: USD
+  free_tier: 1,000 free enrichments plus 100 free search records, no card. One-time free allowance; up to 10 search
+    records per call.
+  source_url: https://www.leadsets.ai/pricing
+  checked: '2026-12-29'
+  note: 'Flat monthly plans: Solo $29, Pro $99, Team $399, Max $999, with fair-use limits. Website and job scraping
+    use separately purchased scrape units. The same data is available through remote MCP at https://mcp.leadsets.ai.'
+endpoints:
+- id: leadsets.search-companies
+  method: POST
+  path: /v1/companies/search
+  summary: Finds companies by industry, keywords, headcount, country, or technology.
+  params:
+  - name: industry
+    in: body
+    type: array
+    required: false
+    example:
+    - saas
+  - name: country
+    in: body
+    type: array
+    required: false
+    example:
+    - US
+  - name: count_only
+    in: body
+    type: boolean
+    required: false
+    example: true
+  - name: limit
+    in: body
+    type: integer
+    required: false
+    example: 5
+  note: Send a JSON body. count_only returns a count without using search records; counting stops at 10,000. Otherwise
+    returns companies in items and a next_cursor for pagination.
+- id: leadsets.search-people
+  method: POST
+  path: /v1/people/search
+  summary: Finds B2B people by job title, seniority, company, industry, and country.
+  params:
+  - name: company_domain
+    in: body
+    type: array
+    required: false
+    example:
+    - example.com
+  - name: limit
+    in: body
+    type: integer
+    required: false
+    example: 5
+  note: Filter people working at a target company with company_domain. See https://www.leadsets.ai/docs/api/people-search
+    for all filters.
+- id: leadsets.get-usage
+  method: GET
+  path: /v1/usage
+  summary: Returns remaining usage on the account limits at no cost.
+  params: []
+base_url: https://api.leadsets.ai
