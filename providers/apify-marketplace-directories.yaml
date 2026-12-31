@@ -1,0 +1,127 @@
+provider: apify-marketplace-directories
+docs_url: https://apify.com/holistic_sandpaper_7kc
+status: draft
+
+auth:
+  location: header
+  format: "Authorization: Bearer {key}"
+  bad_key_behavior: >-
+    A bad or missing key returns HTTP 401 with JSON:
+    {"error":{"type":"user-or-token-not-found","message":"User was not found
+    or authentication token is not valid"}}. Apify also accepts ?token={key}.
+
+pricing:
+  model: credits
+  amount: 0.0009
+  currency: USD
+  free_tier: "Apify Free plan includes $5/month of platform credits; small smoke tests fit inside that. Actors are pay-per-event on top of compute: Shopify & HubSpot $0.0009/app + $0.0002/review + $0.0005/GB start; Atlassian $0.001/app + $0.0002/review + $0.00005/GB start; Chrome Web Store $0.001/dataset item + $0.0005/GB start."
+  source_url: https://apify.com/holistic_sandpaper_7kc/shopify-app-store-parser
+  checked: 2027-01-01
+  note: >-
+    No subscription required; pay per record returned. Platform pricing at https://apify.com/pricing.
+
+endpoints:
+  - id: apify-marketplace-directories.shopify-apps
+    method: POST
+    path: /v2/acts/holistic_sandpaper_7kc~shopify-app-store-parser/run-sync-get-dataset-items
+    summary: "Extract public Shopify App Store listings, pricing plans, ratings, review counts and optional reviews as structured JSON."
+    params:
+      - name: mode
+        in: body
+        type: string
+        required: false
+        example: "search"
+      - name: search
+        in: body
+        type: array
+        required: false
+        example: ["email marketing"]
+      - name: maxApps
+        in: body
+        type: integer
+        required: false
+        example: 1
+      - name: includeReviews
+        in: body
+        type: boolean
+        required: false
+        example: false
+    note: "Returns HTTP 201 with a JSON array of dataset items. Pass ?timeout=180 (short timeouts trigger the graceful soft-deadline stop). Failed/invalid lookups return free error rows."
+
+  - id: apify-marketplace-directories.hubspot-apps
+    method: POST
+    path: /v2/acts/holistic_sandpaper_7kc~hubspot-app-intel/run-sync-get-dataset-items
+    summary: "Extract public HubSpot App Marketplace listings, installs, ratings (with ratingStatus flags), pricing tiers and optional reviews."
+    params:
+      - name: mode
+        in: body
+        type: string
+        required: false
+        example: "search"
+      - name: search
+        in: body
+        type: array
+        required: false
+        example: ["call tracking"]
+      - name: maxApps
+        in: body
+        type: integer
+        required: false
+        example: 20
+      - name: includeReviews
+        in: body
+        type: boolean
+        required: false
+        example: false
+    note: "Returns HTTP 201 with a JSON array. Missing ratings are reported via ratingStatus, never coerced to 0."
+
+  - id: apify-marketplace-directories.atlassian-apps
+    method: POST
+    path: /v2/acts/holistic_sandpaper_7kc~atlassian-marketplace-scraper/run-sync-get-dataset-items
+    summary: "Extract Atlassian Marketplace apps (Jira/Confluence) via public REST API with vendor contacts, hosting pricing models and status flags."
+    params:
+      - name: searchQuery
+        in: body
+        type: string
+        required: false
+        example: "time tracking"
+      - name: category
+        in: body
+        type: string
+        required: false
+        example: "jira"
+      - name: hosting
+        in: body
+        type: string
+        required: false
+        example: "cloud"
+      - name: maxItems
+        in: body
+        type: integer
+        required: false
+        example: 50
+      - name: includeReviews
+        in: body
+        type: boolean
+        required: false
+        example: false
+    note: "Official Atlassian Marketplace REST API; apify-actor-start is $0.00005/GB."
+
+  - id: apify-marketplace-directories.chrome-extensions
+    method: POST
+    path: /v2/acts/holistic_sandpaper_7kc~chrome-web-store-scraper/run-sync-get-dataset-items
+    summary: "Extract public Chrome Web Store extension metadata (first rendered page per source, max 100/run, no reviews)."
+    params:
+      - name: searchQueries
+        in: body
+        type: array
+        required: false
+        example: ["ad blocker"]
+      - name: maxItems
+        in: body
+        type: integer
+        required: false
+        example: 50
+    note: "First rendered page only (~20-32/source), capped at 100 items/run, no review text. Bills $0.001 per returned dataset item."
+
+base_url: https://api.apify.com
